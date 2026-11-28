@@ -1,12 +1,14 @@
 # RideFlow: Data Platform Architecture on Microsoft Fabric
 
-**Build a decentralised Fabric lakehouse with shared governance.**
+**Build a decentralised Fabric lakehouse with shared governance**
 
-Businesses need data they can trust, but ingestion, transformation and quality checks are often implemented differently across teams. Ownership is unclear, governance is inconsistent, and every new source adds more custom code to maintain. **LakeLogic Core standardises ingestion, transformation, validation and materialisation through executable data contracts**, giving domain teams a consistent way to deliver governed data products.
+A runnable reference project for reporting, analytics and AI, powered by LakeLogic and executable data contracts.
 
-RideFlow demonstrates this in a decentralised Microsoft Fabric lakehouse: CSV and JSON exports alongside PDFs, images and Word documents, processed through Fabric Spark notebooks and Data Pipelines.
+Every new source adds engineering work. When teams build ingestion, transformation and quality checks differently, maintenance grows, governance drifts, and reports and AI applications inherit the gaps.
 
-This synthetic reference project uses **OneLake, Delta Lake, Fabric Data Pipelines and a Variable Library**, with **158 contracts across seven domains** and Bronze, Silver and Gold layers. The contracts are the same ones that run in the [Databricks reference project](https://github.com/LakeLogic/lakelogic-rideflow-databricks-governed-lakehouse); only the platform layer differs.
+**LakeLogic Core standardises ingestion, transformation, validation and materialisation through executable data contracts.** Schemas, ownership, quality rules and service levels live beside the processing, with agreed metrics and business concepts that people and AI agents read the same way.
+
+RideFlow is a fictional ride-hailing business: seven domains, Bronze, Silver and Gold layers, CSV and JSON exports alongside PDFs, images and Word documents, run as Fabric Spark notebooks and Data Pipelines on **OneLake, Delta Lake, Fabric Data Pipelines and a Variable Library**. The contracts are the same ones that run in the [Databricks reference project](https://github.com/LakeLogic/lakelogic-rideflow-databricks-governed-lakehouse); only the platform layer differs.
 
 > RideFlow is a fictional business using synthetic data. This is a community reference from the LakeLogic team, not an official Microsoft product.
 
@@ -38,7 +40,7 @@ Domains: Marketplace, Payments, Operations, Marketing, Business, Reference and S
 
 | Path | Contents |
 | --- | --- |
-| `contracts/` | Domain and system registries plus 158 contracts, identical to Databricks |
+| `contracts/` | Domain and system registries plus the same 158 contracts as Databricks |
 | `platform/fabric/notebooks/` | Setup, pipeline driver, test data, SLO checks, maintenance, erasure and retention |
 | `platform/fabric/pipelines/` | One pipeline per system, the mesh orchestrator and admin, monitor, privacy and test pipelines |
 | `platform/fabric/variables/` | `lakelogic_settings` Variable Library, with a `prod` value set |

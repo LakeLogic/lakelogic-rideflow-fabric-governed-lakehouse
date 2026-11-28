@@ -14,7 +14,7 @@ ownership:
     role: oncall
     email: finance-data@rideflow.com
   cost_center: finance_ops
-  jira_project: PAYMENTS
+  jira_project: PAY
 
 # ── Service Level Objectives (SLOs) ──────────────────────────────────────
 slo:
@@ -82,7 +82,7 @@ cost:
 # ── Observatory Telemetry ────────────────────────────────────────────────────
 observatory:
   # Endpoint and key resolve from the env vars the notebooks set from the
-  # Databricks secret scope — never inline. Set `enabled: false` to opt out.
+  # From the platform secret store — never inline. Set `enabled: false` to opt out.
   enabled: true
   environments: [dev, prod, staging, local, local_polars]
   endpoint: "${LAKELOGIC_OBSERVATORY_ENDPOINT}"
