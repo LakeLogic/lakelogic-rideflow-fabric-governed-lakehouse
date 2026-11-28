@@ -1,6 +1,6 @@
-# RideFlow: Data Platform Architecture on Microsoft Fabric
+# RideFlow: A governed data mesh on Microsoft Fabric
 
-**Build a decentralised Fabric lakehouse with shared governance**
+**Decentralised ownership, shared governance, one set of contracts.**
 
 A runnable reference project for reporting, analytics and AI, powered by LakeLogic and executable data contracts.
 
