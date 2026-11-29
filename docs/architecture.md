@@ -79,11 +79,11 @@ Marketplace and Operations.*
 ## Deployed resources
 
 `platform/fabric/deploy.py` creates these through the Fabric REST API. `--lakehouse` is
-a prefix: `--lakehouse rideflow_dev` creates `rideflow_dev_<domain>`. There is no
+a prefix: `--lakehouse rideflow_dev` creates `rideflow_<domain>`. There is no
 shared platform lakehouse.
 
 ```text
-One schema-enabled lakehouse per domain: rideflow_dev_<domain>
+One schema-enabled lakehouse per domain: rideflow_<domain>
 ├── Files/_contracts     That domain's contracts, uploaded by deploy.py
 ├── Files/landing        Inbound source files, one folder per system
 ├── Files/wheels         The LakeLogic wheel, when deployed with --wheel

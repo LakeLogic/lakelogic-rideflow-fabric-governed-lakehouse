@@ -70,7 +70,7 @@
                     "type": "string"
                   },
                   "lakehouse_name": {
-                    "value": "rideflow_dev",
+                    "value": "rideflow",
                     "type": "string"
                   },
                   "rows_per_table": {
@@ -144,7 +144,7 @@
                     "type": "string"
                   },
                   "default_lakehouse": {
-                    "value": "rideflow_dev_business",
+                    "value": "rideflow_business",
                     "type": "string"
                   }
                 }
@@ -245,7 +245,7 @@
                     "type": "string"
                   },
                   "lakehouse_name": {
-                    "value": "rideflow_dev",
+                    "value": "rideflow",
                     "type": "string"
                   },
                   "rows_per_table": {
@@ -319,7 +319,7 @@
                     "type": "string"
                   },
                   "default_lakehouse": {
-                    "value": "rideflow_dev_marketing",
+                    "value": "rideflow_marketing",
                     "type": "string"
                   }
                 }
@@ -420,7 +420,7 @@
                     "type": "string"
                   },
                   "lakehouse_name": {
-                    "value": "rideflow_dev",
+                    "value": "rideflow",
                     "type": "string"
                   },
                   "rows_per_table": {
@@ -494,7 +494,7 @@
                     "type": "string"
                   },
                   "default_lakehouse": {
-                    "value": "rideflow_dev_marketing",
+                    "value": "rideflow_marketing",
                     "type": "string"
                   }
                 }
@@ -595,7 +595,7 @@
                     "type": "string"
                   },
                   "lakehouse_name": {
-                    "value": "rideflow_dev",
+                    "value": "rideflow",
                     "type": "string"
                   },
                   "rows_per_table": {
@@ -669,7 +669,7 @@
                     "type": "string"
                   },
                   "default_lakehouse": {
-                    "value": "rideflow_dev_marketing",
+                    "value": "rideflow_marketing",
                     "type": "string"
                   }
                 }
@@ -770,7 +770,7 @@
                     "type": "string"
                   },
                   "lakehouse_name": {
-                    "value": "rideflow_dev",
+                    "value": "rideflow",
                     "type": "string"
                   },
                   "rows_per_table": {
@@ -844,7 +844,7 @@
                     "type": "string"
                   },
                   "default_lakehouse": {
-                    "value": "rideflow_dev_marketing",
+                    "value": "rideflow_marketing",
                     "type": "string"
                   }
                 }
@@ -945,7 +945,7 @@
                     "type": "string"
                   },
                   "lakehouse_name": {
-                    "value": "rideflow_dev",
+                    "value": "rideflow",
                     "type": "string"
                   },
                   "rows_per_table": {
@@ -1019,7 +1019,7 @@
                     "type": "string"
                   },
                   "default_lakehouse": {
-                    "value": "rideflow_dev_marketplace",
+                    "value": "rideflow_marketplace",
                     "type": "string"
                   }
                 }
@@ -1120,7 +1120,7 @@
                     "type": "string"
                   },
                   "lakehouse_name": {
-                    "value": "rideflow_dev",
+                    "value": "rideflow",
                     "type": "string"
                   },
                   "rows_per_table": {
@@ -1194,7 +1194,7 @@
                     "type": "string"
                   },
                   "default_lakehouse": {
-                    "value": "rideflow_dev_operations",
+                    "value": "rideflow_operations",
                     "type": "string"
                   }
                 }
@@ -1295,7 +1295,7 @@
                     "type": "string"
                   },
                   "lakehouse_name": {
-                    "value": "rideflow_dev",
+                    "value": "rideflow",
                     "type": "string"
                   },
                   "rows_per_table": {
@@ -1369,7 +1369,7 @@
                     "type": "string"
                   },
                   "default_lakehouse": {
-                    "value": "rideflow_dev_operations",
+                    "value": "rideflow_operations",
                     "type": "string"
                   }
                 }
@@ -1470,7 +1470,7 @@
                     "type": "string"
                   },
                   "lakehouse_name": {
-                    "value": "rideflow_dev",
+                    "value": "rideflow",
                     "type": "string"
                   },
                   "rows_per_table": {
@@ -1544,7 +1544,7 @@
                     "type": "string"
                   },
                   "default_lakehouse": {
-                    "value": "rideflow_dev_operations",
+                    "value": "rideflow_operations",
                     "type": "string"
                   }
                 }
@@ -1645,7 +1645,7 @@
                     "type": "string"
                   },
                   "lakehouse_name": {
-                    "value": "rideflow_dev",
+                    "value": "rideflow",
                     "type": "string"
                   },
                   "rows_per_table": {
@@ -1719,7 +1719,7 @@
                     "type": "string"
                   },
                   "default_lakehouse": {
-                    "value": "rideflow_dev_operations",
+                    "value": "rideflow_operations",
                     "type": "string"
                   }
                 }
@@ -1820,7 +1820,7 @@
                     "type": "string"
                   },
                   "lakehouse_name": {
-                    "value": "rideflow_dev",
+                    "value": "rideflow",
                     "type": "string"
                   },
                   "rows_per_table": {
@@ -1894,7 +1894,7 @@
                     "type": "string"
                   },
                   "default_lakehouse": {
-                    "value": "rideflow_dev_operations",
+                    "value": "rideflow_operations",
                     "type": "string"
                   }
                 }
@@ -1995,7 +1995,7 @@
                     "type": "string"
                   },
                   "lakehouse_name": {
-                    "value": "rideflow_dev",
+                    "value": "rideflow",
                     "type": "string"
                   },
                   "rows_per_table": {
@@ -2069,7 +2069,7 @@
                     "type": "string"
                   },
                   "default_lakehouse": {
-                    "value": "rideflow_dev_payments",
+                    "value": "rideflow_payments",
                     "type": "string"
                   }
                 }
@@ -2170,7 +2170,7 @@
                     "type": "string"
                   },
                   "lakehouse_name": {
-                    "value": "rideflow_dev",
+                    "value": "rideflow",
                     "type": "string"
                   },
                   "rows_per_table": {
@@ -2244,7 +2244,7 @@
                     "type": "string"
                   },
                   "default_lakehouse": {
-                    "value": "rideflow_dev_payments",
+                    "value": "rideflow_payments",
                     "type": "string"
                   }
                 }
@@ -2345,7 +2345,7 @@
                     "type": "string"
                   },
                   "lakehouse_name": {
-                    "value": "rideflow_dev",
+                    "value": "rideflow",
                     "type": "string"
                   },
                   "rows_per_table": {
@@ -2419,7 +2419,7 @@
                     "type": "string"
                   },
                   "default_lakehouse": {
-                    "value": "rideflow_dev_reference",
+                    "value": "rideflow_reference",
                     "type": "string"
                   }
                 }

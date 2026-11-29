@@ -113,6 +113,10 @@ model:
     type: date
     required: false
     description: 'Partition column: the calendar date of `dropoff_at`.'
+  - name: country_code
+    type: string
+    required: true
+    description: The ISO country (GB, IE, FR or NL) the record belongs to; tables are partitioned by it.
   - name: system
     type: string
     required: true
@@ -181,6 +185,7 @@ transformations:
       COALESCE(d2.rider_profiles_sk, '-1') AS rider_sk,
       COALESCE(d3.city_master_sk, '-1') AS city_sk,
       COALESCE(d4.payment_method_sk, '-1') AS payment_method_sk,
+      r.country_code,
       CAST(r.dropoff_at AS DATE) AS dropoff_date
     FROM source r
     LEFT JOIN gold_dim_driver_profiles d1
@@ -227,6 +232,7 @@ materialization:
   fact:
     type: transaction
   partition_by:
+  - country_code
   - dropoff_date
 
 source:

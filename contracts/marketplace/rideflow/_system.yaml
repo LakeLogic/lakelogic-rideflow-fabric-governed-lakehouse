@@ -63,8 +63,8 @@ environments:
   dev:
     catalog: ${FABRIC_DEV_LAKEHOUSE}
     project_root: rideflow_dev
-    domain_catalog_prefix: rideflow_dev
-    landing_path: abfss://rideflow_dev@onelake.dfs.fabric.microsoft.com/rideflow_dev_{domain}.Lakehouse/Files/landing/{system}
+    domain_catalog_prefix: rideflow
+    landing_path: abfss://rideflow_dev@onelake.dfs.fabric.microsoft.com/rideflow_{domain}.Lakehouse/Files/landing/{system}
     log_path: /lakehouse/default/Files/lakelogic_logs
 
 contracts:

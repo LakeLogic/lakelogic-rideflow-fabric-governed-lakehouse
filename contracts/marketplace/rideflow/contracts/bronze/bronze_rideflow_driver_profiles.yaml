@@ -76,6 +76,9 @@ model:
     type: string
     description: Short code for the city where the driver operates. Used to group
       drivers by market for reporting and operations.
+  - name: country_code
+    type: string
+    description: The ISO country (GB, IE, FR or NL) the record belongs to; tables are partitioned by it.
   - name: signup_date
     type: string
     description: The date the driver joined the platform. Used to track driver tenure

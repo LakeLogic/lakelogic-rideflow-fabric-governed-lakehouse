@@ -19,9 +19,9 @@ RideFlow is a fictional ride-hailing business spanning seven domains and Bronze,
   <img alt="RideFlow architecture: domains publish data products into per-domain OneLake lakehouses, governed by contracts as code" src="docs/images/rideflow_architecture_light.png">
 </picture>
 
-Domains maintain their own contract trees and publish products in separate lakehouses (`rideflow_dev_<domain>`). Shared Gold products consume outputs across domain boundaries; reusable notebooks and deployment tooling provide the common platform.
+Domains maintain their own contract trees and publish products in separate lakehouses (`rideflow_<domain>`). Shared Gold products consume outputs across domain boundaries; reusable notebooks and deployment tooling provide the common platform.
 
-![The rideflow_dev_marketplace lakehouse after a run: bronze, silver, gold, lakelogic and quarantine schemas, with checkpoints and landing files by system](docs/images/fabric_domain_lakehouse.png)
+![The rideflow_marketplace lakehouse after a run: bronze, silver, gold, lakelogic and quarantine schemas, with checkpoints and landing files by system](docs/images/fabric_domain_lakehouse.png)
 
 *RideFlow reference project · synthetic data. In Fabric after a run: the Marketplace lakehouse, with its own layer, quarantine and run-log schemas and its landing files.*
 
@@ -68,7 +68,7 @@ Use an isolated demo workspace. You need an authenticated Azure CLI (`az login`)
 python platform/fabric/deploy.py --workspace rideflow_dev --lakehouse rideflow_dev
 ```
 
-Add `--domain <domain>/<system>` to deploy a single system, or `--setup-only` to create the domain lakehouses, upload contracts and import notebooks without building pipelines. `--lakehouse` is the prefix of each domain's `rideflow_dev_<domain>` lakehouse.
+Add `--domain <domain>/<system>` to deploy a single system, or `--setup-only` to create the domain lakehouses, upload contracts and import notebooks without building pipelines. `--lakehouse` is the prefix of each domain's `rideflow_<domain>` lakehouse.
 
 Then run **`pl_data_00_mesh_orchestrator`** in the workspace.
 

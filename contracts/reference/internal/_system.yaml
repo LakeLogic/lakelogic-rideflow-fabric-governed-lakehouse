@@ -63,14 +63,18 @@ environments:
   dev:
     catalog: ${FABRIC_DEV_LAKEHOUSE}
     project_root: rideflow_dev
-    domain_catalog_prefix: rideflow_dev
-    landing_path: abfss://rideflow_dev@onelake.dfs.fabric.microsoft.com/rideflow_dev_{domain}.Lakehouse/Files/landing/{system}
+    domain_catalog_prefix: rideflow
+    landing_path: abfss://rideflow_dev@onelake.dfs.fabric.microsoft.com/rideflow_{domain}.Lakehouse/Files/landing/{system}
     log_path: /lakehouse/default/Files/lakelogic_logs
 
 contracts:
 - layer: bronze
   entity: bronze_internal_city_master
   path: contracts/bronze/bronze_internal_city_master.yaml
+  enabled: true
+- layer: bronze
+  entity: bronze_internal_zones
+  path: contracts/bronze/bronze_internal_zones.yaml
   enabled: true
 - layer: bronze
   entity: bronze_internal_dim_cancellation_reason_seed
@@ -110,6 +114,12 @@ contracts:
   enabled: true
   depends_on:
   - bronze_internal_city_master
+- layer: silver
+  entity: silver_internal_zones
+  path: contracts/silver/silver_internal_zones.yaml
+  enabled: true
+  depends_on:
+  - bronze_internal_zones
 - layer: silver
   entity: silver_internal_dim_cancellation_reason_seed
   path: contracts/silver/silver_internal_dim_cancellation_reason_seed.yaml
