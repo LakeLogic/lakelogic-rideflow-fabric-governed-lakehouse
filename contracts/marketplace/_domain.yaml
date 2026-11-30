@@ -225,3 +225,74 @@ relationships:
   verb: places
   to: Trip request
   cardinality: one_to_many
+concepts:
+  Driver:
+    definition: Driver profiles for the Rideflow marketplace hold each driver's identity
+      and contact details — full name, email, phone, date of birth, home address,
+      driving licence number and vehicle registration plate — alongside the vehicle
+      category they operate and the last four digits of their payout bank account.
+      Operational fields record the city market they work in, when they signed up,
+      their current account status and their average customer rating, with a last-updated
+      timestamp showing how current each record is.
+    identifier: driver_id
+  Rider:
+    definition: Rider account records from the Rideflow marketplace, one row per rider,
+      linking each person to their trips, payments and support history. The profile
+      carries personal data — full name, email address, phone number, date of birth
+      and home address — alongside the city code they are associated with, the date
+      they signed up and their current account status. Preferred payment method and
+      the timestamp of the last profile change support billing and keep the record's
+      currency visible.
+    identifier: rider_id
+  Trip completed:
+    definition: Completed ride records from the Rideflow marketplace, each identified
+      by a trip and linked to the rider who booked it and the driver who carried it
+      out, with pickup and drop-off coordinates that constitute sensitive location
+      data. The trips carry the commercial detail of the journey — fare before tip,
+      any surge uplift, tip amount, payment method, distance and duration — alongside
+      timestamps from request through pickup to drop-off, the city and service tier,
+      and the ratings each side gave the other. Free-text notes may hold context for
+      support or disputes.
+    identifier: trip_id
+  Driver telemetry:
+    definition: Individual location pings from drivers on the marketplace, each carrying
+      the driver's latitude and longitude, speed, heading and positional accuracy
+      at the moment it was recorded, along with the driver's working status and the
+      trip they were on. Readings are tied to a specific driver and city, and timestamped
+      so activity can be ordered and analysed over time. The coordinates are flagged
+      as personal data, so the location detail is sensitive.
+    identifier: telemetry_id
+  Trip request:
+    definition: Each record captures a single ride request placed by a rider, identified
+      by a unique request reference and linked to the customer who made it, along
+      with the service category requested and the city where it took place. It holds
+      sensitive pickup and dropoff coordinates as well as the request timestamp, estimated
+      fare, estimated driver arrival time, and the surge multiplier applied under
+      high demand.
+    identifier: request_id
+  Rider app event:
+    definition: Records of rider activity in the Rideflow app, capturing actions such
+      as opening a screen or requesting a ride along with the screen involved, the
+      time, the app version and platform, and the city or market the event belongs
+      to. Each event carries additional context stored as structured text, and some
+      records include personal data — the rider's device identifier and the network
+      address they connected from — that requires privacy care. Events can be linked
+      to individual riders and traced or de-duplicated by a unique event identifier.
+    identifier: event_id
+  Trip cancellation:
+    definition: Cancellations of booked rides, recorded with the trip, rider and driver
+      involved and which side of the marketplace called it off, along with a coded
+      reason and the market or city where it happened. Each record carries the request
+      and cancellation timestamps, so the gap between them can be measured, and any
+      fee charged to the cancelling party. Records originate from the Rideflow marketplace
+      system.
+    identifier: cancellation_id
+  Driver telemetry status:
+    definition: Driver telemetry status records show, for each driver, whether their
+      telemetry feed is currently active, inactive or otherwise reporting, so teams
+      can see at a glance how each driver is reporting. Each record carries a surrogate
+      identifier used to link the status to related data elsewhere, with a placeholder
+      value marking records whose true identity is unknown. Records also note the
+      source system they originated from, supporting traceability back to where the
+      status came from.
+    identifier: status
