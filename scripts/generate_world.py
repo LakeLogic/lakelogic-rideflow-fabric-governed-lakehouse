@@ -22,6 +22,9 @@ The world reconciles by construction, which independently generated tables canno
 * Campaigns (Google Ads, Meta Ads, HubSpot email) spend daily and acquire riders; a rider who
   signs up in the window is attributed to one campaign, and the ads' conversions are those
   sign-ups. GA sessions carry the campaign that brought the rider in.
+* Campaigns reach more than riders: driver recruitment emails go to drivers and to prospects who
+  are in no profile, rider email campaigns also send push notifications to riders with the app,
+  and people who click an ad without signing up leave anonymous sessions (no user_id).
 * Deliberate mess: about 1.5% of trip and charge rows break a rule (a missing key, a negative
   fare, an unknown city), and about 5% of completed trips and charges arrive again as a later
   version (a tip added, a pending charge that succeeded), for deduplication to resolve.
@@ -150,6 +153,76 @@ def day_volume(days, base, rng):
 
 HOUR_CURVE = np.array([0.9, 0.6, 0.45, 0.3, 0.25, 0.35, 0.8, 1.6, 2.0, 1.4, 1.1, 1.15,
                        1.3, 1.25, 1.2, 1.35, 1.6, 2.0, 2.1, 1.8, 1.6, 1.7, 1.9, 1.5])
+
+
+def campaign_contacts(rng, rider_emails, sess, camps, rid, drv, start_d, n_days):
+    """Who else a campaign reaches: drivers, prospects (in no profile) and riders reached by push.
+
+    Called after every other draw, so the same seed still gives the same riders, trips, ads,
+    rider emails and sign-up sessions. Takes the rider email frames (one per campaign), the
+    sign-up sessions, the campaigns and the profiles; returns (driver/prospect email frames,
+    push notifications, anonymous sessions). Works on any world's frames, so an existing
+    world can be extended without regenerating it.
+    """
+    em = list(rider_emails)
+    drv_camps = []
+    for j, cc in enumerate(["GB", "GB", "IE", "FR", "NL", "GB"]):    # names unique: (2025+j//4, j%4)
+        drv_camps.append((f"CMP{41 + j:03d}", f"Drive with us {cc} {2025 + j // 4}Q{1 + j % 4}", "hubspot", cc))
+    for cid, cname, _, cc in drv_camps:
+        pool = drv[(drv["country_code"] == cc) & drv["status"].isin(["active", "pending", "inactive"])]
+        tgt = pool.sample(min(len(pool), 400), random_state=int(rng.integers(1e9)))
+        n_pro = int(rng.integers(300, 900))                   # recruitment lists are mostly prospects
+        pro_ids = [f"P{cid[3:]}{k:05d}" for k in range(n_pro)]
+        pro = pd.DataFrame({"email": [f"prospect.{p.lower()}@example.net" for p in pro_ids],
+                            "name": np.char.add(np.char.add(rng.choice(FIRST, n_pro), " "), rng.choice(LAST, n_pro))})
+        to = pd.concat([tgt[["email", "name"]], pro], ignore_index=True)
+        sent = start_d + pd.Timedelta(days=int(rng.integers(0, n_days))) + pd.Timedelta(hours=10)
+        opened = rng.random(len(to)) < 0.27
+        clicked = opened & (rng.random(len(to)) < 0.22)
+        em.append(pd.DataFrame({"campaign_id": cid, "recipient_email": to["email"].to_numpy(),
+                                "recipient_name": to["name"].to_numpy(), "campaign_name": cname,
+                                "subject_line": "Earn on your own schedule",
+                                "sent_at": sent.strftime("%Y-%m-%d %H:%M:%S"),
+                                "opened_at": np.where(opened, (sent + pd.Timedelta(hours=1)).strftime("%Y-%m-%d %H:%M:%S"), None),
+                                "clicked_at": np.where(clicked, (sent + pd.Timedelta(hours=2)).strftime("%Y-%m-%d %H:%M:%S"), None),
+                                "bounced": rng.random(len(to)) < 0.04, "unsubscribed": rng.random(len(to)) < 0.01}))
+    drv_em = em[len(rider_emails):]
+    # Push: each rider email campaign also pushes to a share of its recipients who have the app.
+    push = []
+    rid_by_email = rid.set_index("email")["id"]
+    for frame in rider_emails:
+        cname, cid = frame["campaign_name"].iloc[0], frame["campaign_id"].iloc[0]
+        ids = frame["recipient_email"].map(rid_by_email).dropna()
+        ids = ids.sample(frac=0.45, random_state=int(rng.integers(1e9))).to_numpy()
+        sent = pd.Timestamp(frame["sent_at"].iloc[0]) + pd.Timedelta(days=1, hours=8)
+        got = rng.random(len(ids)) < 0.93
+        opened = got & (rng.random(len(ids)) < 0.12)
+        push.append(pd.DataFrame({
+            # From the campaign ID, not its name: names repeat across campaigns.
+            "notification_id": [f"PN{cid}{k:06d}" for k in range(len(ids))],
+            "rider_id": ids, "device_token": [f"tok_{x.lower()}" for x in ids], "campaign_name": cname,
+            "sent_at": sent.strftime("%Y-%m-%d %H:%M:%S"),
+            "delivered_at": np.where(got, (sent + pd.Timedelta(seconds=40)).strftime("%Y-%m-%d %H:%M:%S"), None),
+            "opened_at": np.where(opened, (sent + pd.Timedelta(minutes=25)).strftime("%Y-%m-%d %H:%M:%S"), None),
+            "platform": rng.choice(["ios", "android"], len(ids), p=[0.55, 0.45])}))
+    # Prospects who clicked an ad and browsed without signing up: anonymous sessions.
+    ad_camps = camps[camps["channel"] != "hubspot"]
+    n_anon = 6000
+    pick_c = ad_camps.iloc[rng.integers(0, len(ad_camps), n_anon)].reset_index(drop=True)
+    asrc = pick_c["channel"].map({"google_ads": ("paid", "cpc"), "meta_ads": ("social", "social")})
+    anon = pd.DataFrame({
+        "session_id": [f"S{i:09d}" for i in range(len(sess) + 1, len(sess) + n_anon + 1)],
+        "user_pseudo_id": [f"GA{i:09d}" for i in range(len(sess) + 1, len(sess) + n_anon + 1)],
+        "user_id": None, "ip_address": None,
+        "session_start": (start_d + pd.to_timedelta(rng.integers(0, n_days * 24, n_anon), unit="h")).strftime("%Y-%m-%d %H:%M:%S"),
+        "session_duration_seconds": rng.integers(5, 300, n_anon), "page_views": rng.integers(1, 4, n_anon),
+        "traffic_source": [s[0] for s in asrc], "traffic_medium": [s[1] for s in asrc],
+        "traffic_campaign": pick_c["campaign_name"].to_numpy(),
+        "device_category": rng.choice(["mobile", "desktop", "tablet"], n_anon, p=[0.7, 0.25, 0.05]),
+        "geo_country": pick_c["country_code"].map(GEO_COUNTRY).to_numpy(), "landing_page": "/"})
+
+    push = pd.concat(push, ignore_index=True) if push else pd.DataFrame()
+    return drv_em, push, anon
 
 
 def generate(out: Path, start: str, months: int, drivers_n: int, riders_n: int, base_trips: int, seed: int):
@@ -459,8 +532,6 @@ def generate(out: Path, start: str, months: int, drivers_n: int, riders_n: int, 
                                 "opened_at": np.where(opened, (sent + pd.Timedelta(hours=2)).strftime("%Y-%m-%d %H:%M:%S"), None),
                                 "clicked_at": np.where(clicked, (sent + pd.Timedelta(hours=3)).strftime("%Y-%m-%d %H:%M:%S"), None),
                                 "bounced": rng.random(len(tgt)) < 0.02, "unsubscribed": rng.random(len(tgt)) < 0.004}))
-    if em:
-        w("marketing", "hubspot", "email_campaigns", pd.concat(em, ignore_index=True), part_by="sent_at")
     acq = newr.dropna(subset=["campaign_id"]).merge(camps, on="campaign_id", suffixes=("", "_c"))
     src = acq["channel"].map({"google_ads": ("paid", "cpc"), "meta_ads": ("social", "social"), "hubspot": ("email", "email")})
     sess = pd.DataFrame({
@@ -471,7 +542,15 @@ def generate(out: Path, start: str, months: int, drivers_n: int, riders_n: int, 
         "traffic_source": [s[0] for s in src], "traffic_medium": [s[1] for s in src], "traffic_campaign": acq["campaign_name"].to_numpy(),
         "device_category": rng.choice(["mobile", "desktop", "tablet"], len(acq), p=[0.78, 0.17, 0.05]),
         "geo_country": acq["country_code"].map(GEO_COUNTRY).to_numpy(), "landing_page": "/signup"})
-    w("marketing", "google_analytics", "sessions", sess, part_by="session_start")
+
+    drv_em, push, anon = campaign_contacts(rng, em, sess, camps, rid, drv, start_d, len(days))
+    em = em + drv_em
+
+    if em:
+        w("marketing", "hubspot", "email_campaigns", pd.concat(em, ignore_index=True), part_by="sent_at")
+    if len(push):
+        w("marketing", "hubspot", "push_notifications", push, part_by="sent_at")
+    w("marketing", "google_analytics", "sessions", pd.concat([sess, anon], ignore_index=True), part_by="session_start")
 
     # ── summary ────────────────────────────────────────────────────────────────────────────
     summary = {"start": str(start_d.date()), "end": str((end_d - pd.Timedelta(days=1)).date()), "files": written,
