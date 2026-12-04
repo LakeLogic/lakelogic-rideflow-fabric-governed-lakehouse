@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **This project has moved and is no longer maintained.** RideFlow is now **LakeRide**:
+> [LakeRide on Microsoft Fabric](https://github.com/LakeLogic/lakeride-mobility-microsoft-fabric-governed-lakehouse).
+> This repository is archived and read-only.
+
 # RideFlow: A governed data mesh on Microsoft Fabric
 
 **Build a decentralised Fabric lakehouse with shared governance.**
